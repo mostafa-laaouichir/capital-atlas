@@ -1,0 +1,11 @@
+**/.pbi/
+**/.platform
+*.pbix
+*.abf
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/data/*
+!/data/area_flags.csv
