@@ -52,6 +52,22 @@ Move from the 2023 net capital stock ranking to peer quadrants and country-level
 
 ![The 2023 country rankings, peer quadrants and stock sparklines](docs/country-benchmarking.png)
 
+## Data preparation and modeling
+
+I prepared this project's FAOSTAT data in **Power Query**, rather than a SQL staging layer. The M queries read the normalized CSV extracts, select the required fields, apply explicit data types and source-locale number parsing, preserve geographic identifiers as text, and deduplicate geography metadata across the sources.
+
+The model keeps **Capital Stock** and **Macro Indicators** as separate fact tables, linked to shared **Geography** and **Calendar** dimensions. DAX then defines investment, depreciation, capital-stock, economic-contribution and comparable-period measures. Keeping annual flows and asset balances separate makes their interpretation explicit.
+
+```mermaid
+flowchart LR
+  A[FAOSTAT normalized CSVs] --> B[Power Query: select, type, clean and deduplicate]
+  B --> C[Shared Geography and Calendar dimensions]
+  C --> D[Two-fact Power BI model]
+  D --> E[DAX comparisons and report]
+```
+
+The Power Query definitions are included in the semantic model. See the methodology for source fields, comparison rules and validation baselines.
+
 ## Analytical approach
 
 - **Comparable measures.** Dollar KPIs use constant 2015 USD. Investment, depreciation, stock and value added keep their distinct definitions; GDP-share changes use percentage points.

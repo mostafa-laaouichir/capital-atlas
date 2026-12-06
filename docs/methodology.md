@@ -1,5 +1,21 @@
 # Model and reporting methodology
 
+## Data preparation and modeling
+
+I prepared this project's FAOSTAT data in **Power Query**, rather than a SQL staging layer. The M queries read the normalized CSV extracts, select the required fields, apply explicit data types and source-locale number parsing, preserve geographic identifiers as text, and deduplicate geography metadata across the sources.
+
+The model keeps **Capital Stock** and **Macro Indicators** as separate fact tables, linked to shared **Geography** and **Calendar** dimensions. DAX then defines investment, depreciation, capital-stock, economic-contribution and comparable-period measures. Keeping annual flows and asset balances separate makes their interpretation explicit.
+
+```mermaid
+flowchart LR
+  A[FAOSTAT normalized CSVs] --> B[Power Query: select, type, clean and deduplicate]
+  B --> C[Shared Geography and Calendar dimensions]
+  C --> D[Two-fact Power BI model]
+  D --> E[DAX comparisons and report]
+```
+
+The Power Query definitions are included in the semantic model. See the methodology for source fields, comparison rules and validation baselines.
+
 ## Data model
 
 `Capital_Stock` and `Key_Indicators` retain annual observations keyed by area, item, element and year. `Geography` filters both fact tables by **Area Code** and `Calendar` filters both by each observation’s **Year Start**. Each relationship is one-to-many from the dimension to the fact. The full calendar spans 1970–2024 in the development snapshot.
